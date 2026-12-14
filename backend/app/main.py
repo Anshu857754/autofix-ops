@@ -1,16 +1,20 @@
-
-from fastapi import FastAPI
-from fastapi import Depends
+from fastapi import Depends, FastAPI
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app import incidents
 from app.database import get_db
+from app.logging_config import setup_logging
+
+setup_logging()
 
 app = FastAPI(
     title="autofix-ops",
     description="AI-powered Autonomous IT Operations Platform",
     version="0.1.0"
 )
+
+app.include_router(incidents.router)
 
 
 @app.get("/")
@@ -37,6 +41,7 @@ def about():
         "purpose": "Detect, investigate and resolve software incidents",
         "version": "0.1.0"
     }
+
 
 @app.get("/health/db")
 async def database_health(db: AsyncSession = Depends(get_db)):
