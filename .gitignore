@@ -1,6 +1,8 @@
 .venv/
 venv/
+.pytest_cache/
 __pycache__/
+*.py[cod]
 .env
 *.log
 .github/modernize/

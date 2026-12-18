@@ -11,8 +11,36 @@ class JsonFormatter(logging.Formatter):
             "logger": record.name,
             "message": record.getMessage(),
         }
-        if hasattr(record, "incident_id"):
-            log["incident_id"] = record.incident_id
+        for field in (
+            "incident_id",
+            "delivery_id",
+            "workflow_run_id",
+            "github_repo_id",
+            "uploaded_bytes",
+            "redactions_applied",
+            "owner_id",
+            "user_id",
+            "actor_id",
+            "role",
+            "error_type",
+            "result_count",
+            "total",
+            "offset",
+            "updated_fields",
+            "current_status",
+            "requested_status",
+            "path",
+            "agent_name",
+            "model_used",
+            "prompt_tokens",
+            "completion_tokens",
+            "cost_usd",
+            "fallback_used",
+            "error_code",
+            "triage_id",
+        ):
+            if hasattr(record, field):
+                log[field] = getattr(record, field)
         return json.dumps(log)
 
 
